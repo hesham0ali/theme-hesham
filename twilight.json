@@ -1127,6 +1127,62 @@
                     "maxLength": 30
                 }
             ]
+        },
+        {
+            "key": "0f6cf694-86ac-4c5f-a2f8-78405285f048",
+            "title": {
+                "en": "Store introduction",
+                "ar": "نبذة عن المتجر"
+            },
+            "icon": "sicon-store2",
+            "path": "home.store-intro",
+            "fields": [
+                {
+                    "id": "image",
+                    "key": "695bf743-1016-43e9-8ac7-049731170a63",
+                    "type": "string",
+                    "format": "image",
+                    "label": "صورة القسم",
+                    "description": "المقاس المقترح 760×620 بكسل",
+                    "icon": "sicon-image",
+                    "value": null,
+                    "required": true,
+                    "settings": {
+                        "width": 760,
+                        "height": 620
+                    }
+                },
+                {
+                    "id": "title",
+                    "key": "b995e3a2-a7f6-4648-90f3-3f91316e6d9b",
+                    "type": "string",
+                    "format": "text",
+                    "label": "العنوان",
+                    "description": "اتركه فارغاً لاستخدام اسم المتجر",
+                    "placeholder": "اسم المتجر أو عنوان القسم",
+                    "icon": "sicon-format-text-alt",
+                    "value": null,
+                    "multilanguage": true,
+                    "required": false,
+                    "minLength": 0,
+                    "maxLength": 160
+                },
+                {
+                    "id": "description",
+                    "key": "c4cfb723-05b3-43fe-afe5-48c100769915",
+                    "type": "string",
+                    "format": "textarea",
+                    "label": "وصف المتجر",
+                    "description": "اتركه فارغاً لاستخدام وصف المتجر الأساسي",
+                    "placeholder": "أضف وصفاً مختصراً للمتجر",
+                    "icon": "sicon-typography",
+                    "value": null,
+                    "multilanguage": true,
+                    "required": false,
+                    "minLength": 0,
+                    "maxLength": 1200
+                }
+            ]
         }
     ],
     "support_url": "https://salla.com/",
@@ -1135,4 +1191,3 @@
         "en": "A wide range of features to support your business and provide an exciting shopping experience for your customers"
     }
 }
-

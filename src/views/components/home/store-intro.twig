@@ -1,0 +1,39 @@
+{#
+| Variable              | Type    | Description                                                                  |
+|-----------------------|---------|------------------------------------------------------------------------------|
+| component             | object  | Contains merchant settings for fields from twilight.json `components` section |
+| component.image       | string  | Dashboard-configured section image                                           |
+| component.title       | ?string | Optional title override; falls back to store.name                            |
+| component.description | ?string | Optional description override; falls back to store.description               |
+#}
+{% set intro_title = component.title ?: store.name %}
+
+<section data-testid="store-home-intro" class="s-block s-block--store-intro">
+    <div class="container">
+        <div class="store-intro__inner {{ component.image ? '' : 'store-intro__inner--without-image' }}">
+            {% if component.image %}
+                <figure class="store-intro__media">
+                    <img
+                        src="{{ component.image }}"
+                        alt="{{ intro_title|e('html_attr') }}"
+                        width="760"
+                        height="620"
+                        loading="lazy"
+                    >
+                </figure>
+            {% endif %}
+
+            <div class="store-intro__content">
+                {% if intro_title %}
+                    <h2 class="store-intro__title">{{ intro_title }}</h2>
+                {% endif %}
+
+                {% if component.description %}
+                    <div class="store-intro__description">{{ component.description|nl2br }}</div>
+                {% elseif store.description %}
+                    <div class="store-intro__description">{{ store.description|raw }}</div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</section>
