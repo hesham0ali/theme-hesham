@@ -1183,6 +1183,84 @@
                     "maxLength": 1200
                 }
             ]
+        },
+        {
+            "key": "67696ba8-6e9d-485f-a472-6783cb2a70ee",
+            "title": {
+                "en": "Frequently asked questions",
+                "ar": "الأسئلة الشائعة"
+            },
+            "icon": "sicon-chat-bubbles",
+            "path": "home.faq",
+            "fields": [
+                {
+                    "id": "title",
+                    "key": "ce8b61a5-2a22-4cc6-9aa9-7c16b5993d13",
+                    "type": "string",
+                    "format": "text",
+                    "label": "عنوان القسم",
+                    "icon": "sicon-format-text-alt",
+                    "value": null,
+                    "multilanguage": true,
+                    "required": false,
+                    "minLength": 0,
+                    "maxLength": 160
+                },
+                {
+                    "id": "subtitle",
+                    "key": "cf262c60-8fb4-4bf6-8f2a-fb135132406d",
+                    "type": "string",
+                    "format": "textarea",
+                    "label": "العنوان الفرعي",
+                    "icon": "sicon-typography",
+                    "value": null,
+                    "multilanguage": true,
+                    "required": false,
+                    "minLength": 0,
+                    "maxLength": 320
+                },
+                {
+                    "id": "items",
+                    "key": "ac90b5b6-6094-4da3-9c53-8323c4e36b17",
+                    "type": "collection",
+                    "format": "collection",
+                    "label": "الأسئلة والأجوبة",
+                    "item_label": "سؤال",
+                    "icon": "sicon-list-add",
+                    "value": [],
+                    "required": true,
+                    "minLength": 1,
+                    "maxLength": 20,
+                    "fields": [
+                        {
+                            "id": "items.question",
+                            "key": "1cb0ffdc-ae57-44cf-a778-c28b735dca51",
+                            "type": "string",
+                            "format": "text",
+                            "label": "السؤال",
+                            "icon": "sicon-format-text-alt",
+                            "value": null,
+                            "multilanguage": true,
+                            "required": true,
+                            "minLength": 1,
+                            "maxLength": 240
+                        },
+                        {
+                            "id": "items.answer",
+                            "key": "f574963c-cc2d-4fe0-b57c-28cc7003f996",
+                            "type": "string",
+                            "format": "textarea",
+                            "label": "الإجابة",
+                            "icon": "sicon-typography",
+                            "value": null,
+                            "multilanguage": true,
+                            "required": true,
+                            "minLength": 1,
+                            "maxLength": 1600
+                        }
+                    ]
+                }
+            ]
         }
     ],
     "support_url": "https://salla.com/",

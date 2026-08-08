@@ -6,6 +6,7 @@ window.fslightbox = Lightbox;
 class Home extends BasePage {
     onReady() {
         this.initFeaturedTabs();
+        this.initFaqAccordions();
     }
 
     /**
@@ -24,6 +25,67 @@ class Home extends BasePage {
             })
         });
         document.querySelectorAll('.s-block-tabs').forEach(block => block.classList.add('tabs-initialized'));
+    }
+
+    initFaqAccordions() {
+        const animations = new WeakMap();
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+        app.all('.faq__item', details => {
+            const summary = details.querySelector('.faq__question');
+            const answer = details.querySelector('.faq__answer');
+
+            if (!summary || !answer) {
+                return;
+            }
+
+            summary.addEventListener('keydown', event => {
+                if (event.key !== 'Enter' && event.key !== ' ') {
+                    return;
+                }
+
+                event.preventDefault();
+                summary.click();
+            });
+
+            summary.addEventListener('click', event => {
+                // Keep keyboard activation fully native; animate pointer activation only.
+                if (event.detail === 0 || reduceMotion.matches || typeof details.animate !== 'function') {
+                    return;
+                }
+
+                event.preventDefault();
+                animations.get(details)?.finish();
+
+                const isClosing = details.open;
+                const startHeight = details.offsetHeight;
+
+                if (!isClosing) {
+                    details.open = true;
+                }
+
+                const endHeight = isClosing
+                    ? summary.offsetHeight
+                    : summary.offsetHeight + answer.offsetHeight;
+
+                details.style.overflow = 'hidden';
+                const animation = details.animate(
+                    {height: [`${startHeight}px`, `${endHeight}px`]},
+                    {duration: 240, easing: 'cubic-bezier(0.4, 0, 0.2, 1)'}
+                );
+
+                animations.set(details, animation);
+                animation.onfinish = () => {
+                    if (isClosing) {
+                        details.open = false;
+                    }
+
+                    details.style.height = '';
+                    details.style.overflow = '';
+                    animations.delete(details);
+                };
+            });
+        });
     }
 }
 

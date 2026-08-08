@@ -1,0 +1,49 @@
+{#
+| Variable                   | Type     | Description                                                                  |
+|----------------------------|----------|------------------------------------------------------------------------------|
+| component                  | object   | Contains merchant settings for fields from twilight.json `components` section |
+| component.title            | ?string  | Dashboard-configured section title                                           |
+| component.subtitle         | ?string  | Dashboard-configured optional subtitle                                       |
+| component.items            | object[] | Dashboard-configured FAQ collection                                          |
+| component.items[].question | string   | FAQ question                                                                 |
+| component.items[].answer   | string   | FAQ answer                                                                   |
+| position                   | int      | Homepage component position                                                  |
+#}
+{% if component.items|length %}
+    <section
+        data-testid="store-home-faq"
+        class="s-block s-block--faq"
+        {% if component.title %}aria-labelledby="faq-title-{{ position }}"{% endif %}
+    >
+        <div class="container">
+            {% if component.title or component.subtitle %}
+                <header class="faq__header">
+                    {% if component.title %}
+                        <h2 id="faq-title-{{ position }}" class="faq__title">{{ component.title }}</h2>
+                    {% endif %}
+                    {% if component.subtitle %}
+                        <p class="faq__subtitle">{{ component.subtitle }}</p>
+                    {% endif %}
+                </header>
+            {% endif %}
+
+            <div class="faq__list">
+                {% for item in component.items %}
+                    {% if item.question and item.answer %}
+                        <details class="faq__item">
+                            <summary class="faq__question">
+                                <span>{{ item.question }}</span>
+                                <span class="faq__icon" aria-hidden="true">
+                                    <i class="sicon-keyboard_arrow_down"></i>
+                                </span>
+                            </summary>
+                            <div class="faq__answer">
+                                <div class="faq__answer-inner">{{ item.answer|nl2br }}</div>
+                            </div>
+                        </details>
+                    {% endif %}
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+{% endif %}
