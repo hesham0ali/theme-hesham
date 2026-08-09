@@ -44,6 +44,7 @@
                       source="{{ section.products.source }}"
                       limit="{{ section.products.limit }}"
                       source-value="{{ section.products.source_value|json_encode }}"
+                      includes='["images"]'
                       >
                     </salla-products-slider>
                 {% else %}
@@ -51,6 +52,7 @@
                       source="{{ section.products.source }}"
                       limit="{{ section.products.limit }}"
                       source-value="{{ section.products.source_value|json_encode }}"
+                      includes='["images"]'
                       {{is_vertical ? '' : 'horizontal-cards'}}
                       >
                     </salla-products-list>

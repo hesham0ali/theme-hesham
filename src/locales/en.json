@@ -11,6 +11,12 @@
     "cart": {
       "cart_options": "Cart Options"
     },
+    "products": {
+      "watch_video": "Watch video",
+      "product_video": "Product video",
+      "product_images": "Product images",
+      "show_image_position": "Show image :current of :total"
+    },
     "order": {
       "can_edit_or_delete_your_review_within": "You can edit or delete your review within",
       "edit_period_ended": "The period to edit the review has ended",

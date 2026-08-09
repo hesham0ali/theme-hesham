@@ -123,6 +123,14 @@
 <salla-offer-modal data-testid="store-offer-modal"></salla-offer-modal>
 <salla-search data-testid="store-search-modal"></salla-search>
 <salla-login-modal data-testid="store-login-modal"></salla-login-modal>
+<salla-modal
+    id="product-card-video-modal"
+    data-testid="store-product-card-video-modal"
+    width="lg"
+    no-padding
+    modal-title="{{ trans('pages.products.product_video') }}">
+    <div class="product-card-video-modal__player" data-product-card-video-host></div>
+</salla-modal>
 {% if store.scope %}
     <salla-scopes data-testid="store-scopes" selection="{{ store.scope.display_as == 'popup' ? 'mandatory' : 'optional' }}"></salla-scopes>
 {% endif %}
