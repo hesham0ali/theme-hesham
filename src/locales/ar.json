@@ -11,6 +11,12 @@
     "cart": {
       "cart_options": "خيارات السلة"
     },
+    "products": {
+      "watch_video": "مشاهدة الفيديو",
+      "product_video": "فيديو المنتج",
+      "product_images": "صور المنتج",
+      "show_image_position": "عرض الصورة :current من :total"
+    },
     "order": {
       "can_edit_or_delete_your_review_within": "يمكنك تعديل أو حذف تقييمك خلال",
       "edit_period_ended": "تم انتهاء المدة المحددة لتعديل التقييم",
