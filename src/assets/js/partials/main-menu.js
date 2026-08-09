@@ -112,7 +112,8 @@ class NavigationMenu extends HTMLElement {
                     <salla-products-list
                     source="selected"
                     shadow-on-hover
-                    source-value="[${menu.products}]" />` : ''}
+                    source-value="[${menu.products}]"
+                    includes='["images"]' />` : ''}
                 </div>` : ''}
         </li>`;
     }
